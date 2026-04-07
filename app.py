@@ -2,9 +2,14 @@ import streamlit as st
 import pandas as pd
 import joblib
 
-model = joblib.load("heart_disease/final_model.pkl")
-scaler = joblib.load("heart_disease/scaler.pkl")
-expected_cols = joblib.load("heart_disease/columns.pkl")
+import os
+import joblib
+
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+
+model = joblib.load(os.path.join(BASE_DIR, "final_model.pkl"))
+scaler = joblib.load(os.path.join(BASE_DIR, "scaler.pkl"))
+columns = joblib.load(os.path.join(BASE_DIR, "columns.pkl"))
 
 st.title("Heart Stroke Prediction By Vishakha: ")
 st.markdown("Provide The Below Details ")
