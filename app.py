@@ -1,15 +1,13 @@
 import streamlit as st
 import pandas as pd
 import joblib
-
 import os
-import joblib
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 
 model = joblib.load(os.path.join(BASE_DIR, "final_model.pkl"))
 scaler = joblib.load(os.path.join(BASE_DIR, "scaler.pkl"))
-columns = joblib.load(os.path.join(BASE_DIR, "columns.pkl"))
+expected_cols = joblib.load(os.path.join(BASE_DIR, "columns.pkl"))  # ✅ FIX
 
 st.title("Heart Stroke Prediction By Vishakha: ")
 st.markdown("Provide The Below Details ")
@@ -43,14 +41,14 @@ if st.button("Predict"):
 
     input_df = pd.DataFrame([raw_input])
 
-    # Match columns
+    # ✅ Align columns properly
     input_df = input_df.reindex(columns=expected_cols, fill_value=0)
 
-    # Scale numeric columns
+    # ✅ Scale numeric columns
     num_cols = ['Age','RestingBP','Cholesterol','FastingBS','MaxHR','Oldpeak']
     input_df[num_cols] = scaler.transform(input_df[num_cols])
 
-    # Predict
+    # ✅ Predict
     prediction = model.predict(input_df)[0]
 
     if prediction == 1:
